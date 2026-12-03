@@ -1,5 +1,6 @@
 {
   "buildCommand": "node scripts/bundle-remote.mjs",
+  "outputDirectory": "public",
   "rewrites": [
     { "source": "/mcp", "destination": "/api/mcp" }
   ],

@@ -7,6 +7,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const esbuild = require("esbuild");
 
+console.log("Bundling the remote MCP function");
 await esbuild.build({
   absWorkingDir: root,
   entryPoints: ["src/vercel.ts"],

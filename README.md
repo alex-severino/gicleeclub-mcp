@@ -2,7 +2,7 @@
 
 An MCP server that lets an assistant browse Giclée Club's open-access gallery and check whether a local file meets the studio's print rules.
 
-The gallery search, Academy retrieval, studio hybrid search and print-size calculator stay in `gicleeclub-app`. The preflight inspector, checks and geometry stay in `gicleeclub`. This repo only calls them. It does not copy their rules, call Vivian's chat model, or upload artwork.
+The gallery search, Academy retrieval, studio hybrid search and print-size calculator stay in `gicleeclub-app`. The preflight inspector, checks and geometry stay in `gicleeclub`. The desktop server reads those repos directly. The remote server deploys a snapshot of the gallery search, the print-size calculator, and the studio geometry. Neither server calls Vivian's chat model or uploads artwork.
 
 Design rule: **deterministic checks decide, the assistant explains, and a human reviews the result.** A clean metadata pass is still not print approval.
 
@@ -25,16 +25,31 @@ Only CC0 works from the Met and the Art Institute of Chicago are returned. The c
 
 `check_print_file` reads metadata through the studio inspector. It does not decode pixels, measure sharpness, or fetch a URL. The studio format is a flattened RGB 8-bit TIFF. JPEG and PNG fail that check. Missing ICC profiles, layers, extra channels and low resolution are reported by the engine. `requiresHumanReview` is always true.
 
-## Run it
+## Hello world
 
-The server expects the two repositories as siblings of this one (`../gicleeclub` and `../gicleeclub-app`), or paths in the environment.
+Install once, from this directory. The desktop hello reads the engine repos beside this one (`../gicleeclub` and `../gicleeclub-app`), or the paths in `GICLEECLUB_ROOT` and `GICLEECLUB_APP_ROOT`.
 
 ```bash
 npm install
+```
+
+There are two hellos. Each one starts the server, calls the tools, and exits 0 when the answers come back.
+
+### On this computer
+
+The full server, including the file check. It talks to the assistant over stdio, the way Claude Desktop does.
+
+```bash
 npm run hello
 ```
 
-`npm run hello` builds the server, starts it, and prints one search, one print size, and two file checks. Exit code 0 means those calls came back from the live engines. `npm test` checks the same path, plus the error cases.
+The last line is `Hello world passed. Gallery search, print size, and preflight all answered.`
+
+Along the way it prints Hokusai's *Under the Wave off Kanagawa* (`artic-24645`, CC0), A2 at 300.0 PPI, a maximum print of 420 × 594 mm, the studio rule `TIFF, 300 PPI`, a small TIFF that warns for a missing ICC profile, and a TIFF with an extra channel that fails at 1.4 PPI on A1.
+
+`npm test` checks that same path, plus a missing file, an unreadable file, and that Academy and studio search ask for `OPENAI_API_KEY` before they embed anything.
+
+Leave the server running for Claude Desktop with:
 
 ```bash
 GICLEECLUB_ROOT=/path/to/gicleeclub \
@@ -44,6 +59,20 @@ npm start
 ```
 
 `OPENAI_API_KEY` is only used by `search_academy` and `search_studio_knowledge`. They call the embeddings endpoint directly, with the same model and indexes as Vivian. They do not use the hosted Vivian chat API or its access code.
+
+### Over HTTP
+
+The public half: gallery search, Vivian's print-size calculator, and the studio size rules. No file path, and no embedding calls, so the address cannot spend the OpenAI key or take an upload.
+
+```bash
+npm run hello:remote
+```
+
+The last line is `Remote hello world passed.`
+
+It prints the five tools from `GET /mcp`, the same Hokusai record, A2 at 300.0 PPI, 420 × 594 mm, and `TIFF, 2026-11-16`. The script starts the server on `http://127.0.0.1:8787/mcp` and stops it when the calls finish.
+
+`npm run sync-engines` refreshes the copies in `src/vendor` from the two engine repos. `src/vendor/SOURCE.json` records the commits those copies came from. Vercel builds `api/mcp.js` from them. The connector URL is `https://<deployment>/mcp`.
 
 ## Use it in Claude Desktop
 
@@ -67,6 +96,13 @@ Add this to `claude_desktop_config.json`:
 
 Then ask, for example: "Find Hokusai's wave and tell me which A sizes 4961 × 7016 pixels will support" or "Check /Users/me/art.tif for an A2 print".
 
-## Still separate
+## Where each tool runs
 
-A remote HTTP transport, and a Vercel deployment, are not part of this server. The inspector is local because the file stays on this machine.
+| | Desktop `npm run hello` | Remote `npm run hello:remote` |
+|---|---|---|
+| Gallery search and one artwork | yes | yes |
+| Print size and studio requirements | yes | yes |
+| File check | yes, the TIFF stays on this machine | no |
+| Academy and studio hybrid search | yes, with `OPENAI_API_KEY` | no |
+
+`check_print_file` stays on the desktop server because the inspector has to sit beside the file.

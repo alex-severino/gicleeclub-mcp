@@ -49,14 +49,18 @@ export function presentArtwork(work: Artwork) {
   };
 }
 
-export async function loadGallery() {
-  const raw = await readAppJson<Artwork[]>("src/features/club/gallery.json");
+export function bindGallery(raw: Artwork[], createSearch: (items: readonly Artwork[]) => (query: string, limit?: number) => GalleryMatch[]) {
   if (!Array.isArray(raw)) throw new Error("The gallery catalogue is not a list.");
   works = raw.filter((work) => work && typeof work.id === "string" && typeof work.title === "string" && openAccess(work));
+  search = createSearch(works);
+}
+
+export async function loadGallery() {
+  const raw = await readAppJson<Artwork[]>("src/features/club/gallery.json");
   const { createGallerySearch } = await loadApp<{
     createGallerySearch: (items: readonly Artwork[]) => (query: string, limit?: number) => GalleryMatch[];
   }>("src/features/club/gallery-search.ts");
-  search = createGallerySearch(works);
+  bindGallery(raw, createGallerySearch);
 }
 
 export function searchArtworks(query: string, limit: number) {

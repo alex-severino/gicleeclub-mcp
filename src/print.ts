@@ -64,6 +64,36 @@ type Studio = {
 
 let studio: Studio | undefined;
 
+export function sizesFromPricing(sizes: readonly { id: string; mm: readonly number[] }[]) {
+  const parsed = sizes.map((size) => {
+    const [short, long] = size.mm;
+    if (short == null || long == null) throw new Error(`Studio size ${size.id} has no dimensions.`);
+    return { id: size.id, mm: [short, long] as const };
+  });
+  if (parsed.length === 0) throw new Error("The studio size list is empty.");
+  return parsed;
+}
+
+export function bindGeometry(engine: {
+  assessPrint: Studio["assessPrint"];
+  findCompatiblePrintSizes: Studio["findCompatiblePrintSizes"];
+  requirements: Requirements;
+  sizes: Size[];
+  inspectFile?: Studio["inspectFile"];
+  evaluateMetadata?: Studio["evaluateMetadata"];
+  MetadataError?: Studio["MetadataError"];
+}) {
+  studio = {
+    assessPrint: engine.assessPrint,
+    findCompatiblePrintSizes: engine.findCompatiblePrintSizes,
+    requirements: engine.requirements,
+    sizes: engine.sizes,
+    inspectFile: engine.inspectFile ?? (async () => { throw new Error("File inspection is only available on the local MCP server."); }),
+    evaluateMetadata: engine.evaluateMetadata ?? (() => { throw new Error("File inspection is only available on the local MCP server."); }),
+    MetadataError: engine.MetadataError ?? Error,
+  };
+}
+
 export async function loadPrint() {
   const inspect = await loadStudio<{ inspectFile: Studio["inspectFile"] }>("src/lib/preflight/inspect.ts");
   const checks = await loadStudio<{ evaluateMetadata: Studio["evaluateMetadata"] }>("src/lib/preflight/checks.ts");
@@ -74,21 +104,15 @@ export async function loadPrint() {
   const requirements = await loadStudio<{ PRINT_REQUIREMENTS: Requirements }>("src/lib/preflight/requirements.ts");
   const types = await loadStudio<{ MetadataError: Studio["MetadataError"] }>("src/lib/preflight/types.ts");
   const pricing = await loadStudio<{ pricing: { sizes: { id: string; mm: readonly number[] }[] } }>("src/lib/pricing.ts");
-  const sizes = pricing.pricing.sizes.map((size) => {
-    const [short, long] = size.mm;
-    if (short == null || long == null) throw new Error(`Studio size ${size.id} has no dimensions.`);
-    return { id: size.id, mm: [short, long] as const };
-  });
-  if (sizes.length === 0) throw new Error("The studio size list is empty.");
-  studio = {
+  bindGeometry({
     inspectFile: inspect.inspectFile,
     evaluateMetadata: checks.evaluateMetadata,
     assessPrint: geometry.assessPrint,
     findCompatiblePrintSizes: geometry.findCompatiblePrintSizes,
     requirements: requirements.PRINT_REQUIREMENTS,
     MetadataError: types.MetadataError,
-    sizes,
-  };
+    sizes: sizesFromPricing(pricing.pricing.sizes),
+  });
 }
 
 function api() {

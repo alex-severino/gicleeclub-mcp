@@ -1,14 +1,17 @@
 {
   "name": "giclee-club-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "MCP server that exposes Vivian's retrieval and the Giclée Club studio preflight engine",
   "main": "dist/index.js",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/copy-vendor-json.mjs",
     "start": "node bin/run.js",
     "dev": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/index.ts",
-    "test": "tsc && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON test/smoke.ts",
-    "hello": "tsc && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON test/hello.ts"
+    "test": "npm run build && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON test/smoke.ts",
+    "hello": "npm run build && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON test/hello.ts",
+    "hello:remote": "npm run build && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON test/hello-remote.ts",
+    "sync-engines": "node scripts/sync-engines.mjs",
+    "build:remote": "node scripts/bundle-remote.mjs"
   },
   "license": "ISC",
   "dependencies": {
@@ -17,6 +20,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "esbuild": "^0.25.12",
     "typescript": "^7.0.2"
   },
   "type": "module",

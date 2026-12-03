@@ -1,0 +1,802 @@
+[
+  {
+    "id": "artic-16568",
+    "title": "Water Lilies",
+    "artist": "Claude Monet",
+    "date": "1906",
+    "style": "Impressionism",
+    "category": "Painting",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Claude_Monet_-_Water_Lilies_-_1933.1157_-_Art_Institute_of_Chicago.jpg/960px-Claude_Monet_-_Water_Lilies_-_1933.1157_-_Art_Institute_of_Chicago.jpg",
+    "colour": "#4890ad",
+    "description": "Monet floats the lilies on a pond that has almost no horizon. Violet, green and pale gold sit in loose strokes, so the surface reads as light on water.",
+    "insights": [
+      "The blossoms are sparse. Most of the canvas is the water around them.",
+      "Warm and cool colours sit next to each other instead of being blended smooth.",
+      "There is no skyline. The pond fills the view from edge to edge."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/16568",
+    "licence": "CC0",
+    "creditLine": "Claude Monet. Water Lilies, 1906. The Art Institute of Chicago."
+  },
+  {
+    "id": "met-437878",
+    "title": "A Maid Asleep",
+    "artist": "Johannes Vermeer",
+    "date": "ca. 1656-57",
+    "style": "Baroque",
+    "category": "Painting",
+    "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DP355525.jpg",
+    "colour": "#f1ebe4",
+    "description": "Vermeer shows a young woman asleep at a table, a glass and a jug beside her, and a door open onto another room. The light is quiet and the story is left unfinished.",
+    "insights": [
+      "The open door shows a second room and stretches the space behind her.",
+      "The glass and jug are painted as carefully as the face.",
+      "Her tilted head is the only movement in a very still room."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/437878",
+    "licence": "CC0",
+    "creditLine": "Johannes Vermeer. A Maid Asleep, ca. 1656-57. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "artic-27992",
+    "title": "A Sunday on La Grande Jatte - 1884",
+    "artist": "Georges Seurat",
+    "date": "1884-86, border added 1888-89",
+    "style": "Pointillism",
+    "category": "Painting",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg/960px-Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
+    "colour": "#939376",
+    "description": "Seurat builds a Sunday crowd on an island in the Seine from thousands of small touches of colour. Figures, trees and a dog are arranged in profile, almost like a frieze.",
+    "insights": [
+      "Step back and the dots resolve into grass, water and clothing.",
+      "Most figures are shown in profile, which keeps the crowd evenly spaced.",
+      "A small monkey and a dog break the formal line of the people."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/27992",
+    "licence": "CC0",
+    "creditLine": "Georges Seurat. A Sunday on La Grande Jatte - 1884, 1884-86, border added 1888-89. The Art Institute of Chicago."
+  },
+  {
+    "id": "artic-24645",
+    "title": "Under the Wave off Kanagawa",
+    "artist": "Katsushika Hokusai",
+    "date": "1830/33",
+    "style": "Ukiyo-e",
+    "category": "Illustration",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Great_Wave_off_Kanagawa2.jpg/960px-Great_Wave_off_Kanagawa2.jpg",
+    "colour": "#454fba",
+    "description": "Hokusai's wave curls over three boats, with Mount Fuji small and still in the trough. The print is a study in repeating curves.",
+    "insights": [
+      "The foam breaks into claws of spray that echo the shape of the wave.",
+      "Fuji sits low and centred, a still triangle under the moving water.",
+      "The boats are tucked into the hollow, so the scale of the wave is clear."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/24645",
+    "licence": "CC0",
+    "creditLine": "Katsushika Hokusai. Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series \"Thirty-Six Views of Mount Fuji (Fugaku sanjūrokkei)\", 1830/33. The Art Institute of Chicago."
+  },
+  {
+    "id": "artic-28560",
+    "title": "The Bedroom",
+    "artist": "Vincent van Gogh",
+    "date": "1889",
+    "style": "Post-Impressionism",
+    "category": "Painting",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Vincent_van_Gogh_-_The_Bedroom_-_1926.417_-_Art_Institute_of_Chicago.jpg/960px-Vincent_van_Gogh_-_The_Bedroom_-_1926.417_-_Art_Institute_of_Chicago.jpg",
+    "colour": "#b38d42",
+    "description": "Van Gogh painted the bedroom of his house in Arles. The bed, the chairs and the pictures on the wall are drawn with heavy outlines, and the floor tips up toward the bed.",
+    "insights": [
+      "The bed is the largest shape. The chairs and table repeat its angles.",
+      "Red, green and yellow are laid on in broad, unmixed areas.",
+      "The slant of the floor makes the small room feel deeper than it is."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/28560",
+    "licence": "CC0",
+    "creditLine": "Vincent van Gogh. The Bedroom, 1889. The Art Institute of Chicago."
+  },
+  {
+    "id": "met-437397",
+    "title": "Self-Portrait",
+    "artist": "Rembrandt (Rembrandt van Rijn)",
+    "date": "1660",
+    "style": "Baroque",
+    "category": "Painting",
+    "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-16323-001.jpg",
+    "colour": "#f1ede4",
+    "description": "Rembrandt, late in life, paints himself in a cap and dark coat. The face is built from a few loaded lights against a brown ground.",
+    "insights": [
+      "The lightest paint is on the forehead, the cheek and the white cap.",
+      "The coat is almost the same tone as the background, so the head comes forward.",
+      "He looks as if he has just turned, rather than settled into a pose."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/437397",
+    "licence": "CC0",
+    "creditLine": "Rembrandt (Rembrandt van Rijn). Self-Portrait, 1660. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "artic-82287",
+    "title": "Moulin Rouge, La Goulue",
+    "artist": "Henri de Toulouse-Lautrec",
+    "date": "1891",
+    "style": "Post-Impressionism",
+    "category": "Graphic",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Toulouse-Lautrec_-_Moulin_Rouge%2C_La_Goulue%2C_1954.1193.jpg/960px-Toulouse-Lautrec_-_Moulin_Rouge%2C_La_Goulue%2C_1954.1193.jpg",
+    "colour": "#c8ba6a",
+    "description": "Toulouse-Lautrec's poster for the Moulin Rouge puts the dancer La Goulue in a kicked silhouette, with the spectators flattened into shadow.",
+    "insights": [
+      "The yellow of the dancer's costume is the brightest shape on the sheet.",
+      "Lettering is part of the picture, not a caption added afterwards.",
+      "The crowd is reduced to hats and a few faces so the dancer stays forward."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/82287",
+    "licence": "CC0",
+    "creditLine": "Henri de Toulouse-Lautrec. Moulin Rouge, La Goulue, 1891. The Art Institute of Chicago."
+  },
+  {
+    "id": "artic-29230",
+    "title": "Julia Jackson",
+    "artist": "Julia Margaret Cameron",
+    "date": "1867",
+    "style": "Portrait photography",
+    "category": "Photography",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Cameron_julia_jackson.jpg/960px-Cameron_julia_jackson.jpg",
+    "colour": "#cebb9c",
+    "description": "Cameron photographs Julia Jackson in close, soft focus. The albumen print lets the face emerge from a dark ground.",
+    "insights": [
+      "The focus falls on the eyes and leaves the edges of the hair soft.",
+      "A dark background removes the room, so the head fills the plate.",
+      "The warm tone belongs to the albumen print itself."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/29230",
+    "licence": "CC0",
+    "creditLine": "Julia Margaret Cameron. Julia Jackson, 1867. The Art Institute of Chicago."
+  },
+  {
+    "id": "artic-111436",
+    "title": "The Basket of Apples",
+    "artist": "Paul Cezanne",
+    "date": "c. 1893",
+    "style": "Post-Impressionism",
+    "category": "Painting",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Paul_C%C3%A9zanne_-_The_Basket_of_Apples_-_1926.252_-_Art_Institute_of_Chicago.jpg/960px-Paul_C%C3%A9zanne_-_The_Basket_of_Apples_-_1926.252_-_Art_Institute_of_Chicago.jpg",
+    "colour": "#8c9188",
+    "description": "Cezanne sets a basket of apples on a table that does not quite obey one viewpoint. The fruit is solid, and the cloth and the table tilt in more than one direction.",
+    "insights": [
+      "The apples are modelled with patches of red, yellow and green.",
+      "The edges of the table do not meet at one vanishing point.",
+      "The white cloth links the basket to the scattered fruit."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/111436",
+    "licence": "CC0",
+    "creditLine": "Paul Cezanne. The Basket of Apples, c. 1893. The Art Institute of Chicago."
+  },
+  {
+    "id": "met-336222",
+    "title": "Adam and Eve",
+    "artist": "Albrecht Dürer",
+    "date": "1504",
+    "style": "Northern Renaissance",
+    "category": "Illustration",
+    "image": "https://images.metmuseum.org/CRDImages/dp/web-large/DP816026.jpg",
+    "colour": "#f1e9e4",
+    "description": "Dürer's engraving sets Adam and Eve in a dense northern forest, animals at their feet. Skin and bark are both described with the burin.",
+    "insights": [
+      "The two figures stand in a shallow space, almost like statues.",
+      "The animals are drawn with the same precision as the anatomy.",
+      "Fine hatched lines build the shadow without a painted wash."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/336222",
+    "licence": "CC0",
+    "creditLine": "Albrecht Dürer. Adam and Eve, 1504. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "artic-64818",
+    "title": "Stacks of Wheat (End of Summer)",
+    "artist": "Claude Monet",
+    "date": "1890-91",
+    "style": "Impressionism",
+    "category": "Painting",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Claude_Monet_-_Stacks_of_Wheat_%28End_of_Summer%29_-_1985.1103_-_Art_Institute_of_Chicago.jpg/960px-Claude_Monet_-_Stacks_of_Wheat_%28End_of_Summer%29_-_1985.1103_-_Art_Institute_of_Chicago.jpg",
+    "colour": "#b3a442",
+    "description": "Monet paints grain stacks at the end of summer, when the light turns the field pink and gold. The stacks are simple masses. The colour around them does the work.",
+    "insights": [
+      "The stacks anchor a picture that is mostly sky and stubble.",
+      "Pink in the field and blue in the shadows keep the warmth from going flat.",
+      "The horizon sits low, so the stacks stand against a wide sky."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/64818",
+    "licence": "CC0",
+    "creditLine": "Claude Monet. Stacks of Wheat (End of Summer), 1890-91. The Art Institute of Chicago."
+  },
+  {
+    "id": "met-437869",
+    "title": "Juan de Pareja",
+    "artist": "Velázquez (Diego Rodríguez de Silva y Velázquez)",
+    "date": "1650",
+    "style": "Baroque",
+    "category": "Painting",
+    "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-14286-001.jpg",
+    "colour": "#f1eae4",
+    "description": "Velázquez paints Juan de Pareja looking straight out. The lace collar and the dark coat are handled with a few precise lights.",
+    "insights": [
+      "The face is the most resolved part of the picture.",
+      "A white collar separates the head from the black coat.",
+      "He meets the viewer directly, without the usual props of a formal portrait."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/437869",
+    "licence": "CC0",
+    "creditLine": "Velázquez (Diego Rodríguez de Silva y Velázquez). Juan de Pareja (ca. 1608-1670), 1650. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "artic-111986",
+    "title": "Zodiaque (\"La Plume\")",
+    "artist": "Alphonse Marie Mucha",
+    "date": "1896-97",
+    "style": "Art Nouveau",
+    "category": "Graphic",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Alfons_Mucha_-_La_Plume%2C_1896-97.jpg/960px-Alfons_Mucha_-_La_Plume%2C_1896-97.jpg",
+    "colour": "#b38d42",
+    "description": "Mucha designs a calendar cover of a profile head ringed by the zodiac. The hair, the circle and the ornament are one flowing line.",
+    "insights": [
+      "The circle of signs frames the face and reads from a distance.",
+      "Gold and muted red sit on tan paper rather than on white.",
+      "The profile is calm. The ornament around it does the moving."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/111986",
+    "licence": "CC0",
+    "creditLine": "Alphonse Marie Mucha. Zodiaque (\"La Plume\"), 1896-97. The Art Institute of Chicago."
+  },
+  {
+    "id": "artic-80607",
+    "title": "Self-Portrait",
+    "artist": "Vincent van Gogh",
+    "date": "1887",
+    "style": "Post-Impressionism",
+    "category": "Painting",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Vincent_van_Gogh%2C_Self-portrait%2C_1887_%28Google_Arts_%26_Culture%29.jpg/960px-Vincent_van_Gogh%2C_Self-portrait%2C_1887_%28Google_Arts_%26_Culture%29.jpg",
+    "colour": "#8e8167",
+    "description": "Van Gogh faces the viewer in a hat and coat, the head built from short directional strokes. The background is worked as hard as the face.",
+    "insights": [
+      "The strokes on the coat follow the turn of the shoulder.",
+      "Blue-green in the background pushes the warmer face forward.",
+      "The eyes are the still point in a surface that is otherwise restless."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/80607",
+    "licence": "CC0",
+    "creditLine": "Vincent van Gogh. Self-Portrait, 1887. The Art Institute of Chicago."
+  },
+  {
+    "id": "met-259681",
+    "title": "El Capitan, Yosemite",
+    "artist": "Carleton E. Watkins",
+    "date": "1865-66",
+    "style": "Landscape photography",
+    "category": "Photography",
+    "image": "https://images.metmuseum.org/CRDImages/ph/web-large/DP142935.jpg",
+    "colour": "#f1ece4",
+    "description": "Watkins photographs El Capitan in Yosemite from across the valley. The cliff face fills the plate, and the albumen print holds the rock and the pale sky.",
+    "insights": [
+      "The cliff is centred and frontal, like a portrait of the rock.",
+      "Trees at the base are small enough to show how tall the granite is.",
+      "The print stays sharp across the cliff face."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/259681",
+    "licence": "CC0",
+    "creditLine": "Carleton E. Watkins. El Capitan, Yosemite, 1865-66. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "artic-111442",
+    "title": "The Child's Bath",
+    "artist": "Mary Cassatt",
+    "date": "1893",
+    "style": "Impressionism",
+    "category": "Painting",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg/960px-Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg",
+    "colour": "#a5505a",
+    "description": "Cassatt looks down on a woman washing a child. The striped dress, the basin and the child's body make a tight pattern of curves.",
+    "insights": [
+      "The high viewpoint flattens the scene into shapes you can almost trace.",
+      "Stripes on the dress echo the rim of the basin.",
+      "The pale body is the lightest note against the darker dress."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/111442",
+    "licence": "CC0",
+    "creditLine": "Mary Cassatt. The Child's Bath, 1893. The Art Institute of Chicago."
+  },
+  {
+    "id": "met-39901",
+    "title": "Night-Shining White",
+    "artist": "Han Gan",
+    "date": "ca. 750",
+    "style": "Tang dynasty",
+    "category": "Painting",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/DP153705.jpg",
+    "colour": "#f1ece4",
+    "description": "Han Gan's handscroll isolates a pale horse on a long sheet of paper. The animal is drawn in ink, with almost nothing else on the page.",
+    "insights": [
+      "The horse is shown in profile, tethered, with the body fully visible.",
+      "Blank paper around it is part of the picture, not an empty margin.",
+      "Fine lines in the mane contrast with the broader ink of the body."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/39901",
+    "licence": "CC0",
+    "creditLine": "Han Gan. Night-Shining White, ca. 750. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "met-437852",
+    "title": "Saltash with the Water Ferry, Cornwall",
+    "artist": "Joseph Mallord William Turner",
+    "date": "1811",
+    "style": "Romanticism",
+    "category": "Painting",
+    "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DP169566.jpg",
+    "colour": "#f1eae4",
+    "description": "Turner paints the ferry at Saltash in Cornwall, a working boat under a wide estuary sky. The land is low and the light sits on the water.",
+    "insights": [
+      "The ferry and its reflection make a dark note in the middle of the pale water.",
+      "The sky takes more of the canvas than the town.",
+      "The figures are small. The weather is the subject."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/437852",
+    "licence": "CC0",
+    "creditLine": "Joseph Mallord William Turner. Saltash with the Water Ferry, Cornwall, 1811. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "artic-10926",
+    "title": "Mishima: Morning Mist",
+    "artist": "Utagawa Hiroshige",
+    "date": "c. 1833/34",
+    "style": "Ukiyo-e",
+    "category": "Illustration",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Hiroshige-53-Stations-Hoeido-12-Mishima-MET-01.jpg/960px-Hiroshige-53-Stations-Hoeido-12-Mishima-MET-01.jpg",
+    "colour": "#4573b0",
+    "description": "Hiroshige shows travellers at Mishima in morning mist, one station on the Tokaido road. Distance is made with paler bands rather than with sharp detail.",
+    "insights": [
+      "Figures in the foreground are dark and small against the pale mist.",
+      "The roofs step back in layers, each lighter than the one before.",
+      "A path leads in from the corner and gives the print a way through."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/10926",
+    "licence": "CC0",
+    "creditLine": "Utagawa Hiroshige. Mishima: Morning Mist (Mishima, asagiri), from the series \"Fifty-three Stations of the Tokaido Road (Tokaido gojusan tsugi no uchi),\" also known as the Hoeido Tokaido, c. 1833/34. The Art Institute of Chicago."
+  },
+  {
+    "id": "met-436105",
+    "title": "The Death of Socrates",
+    "artist": "Jacques Louis David",
+    "date": "1787",
+    "style": "Neoclassicism",
+    "category": "Painting",
+    "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-13139-001.jpg",
+    "colour": "#f1eae4",
+    "description": "David arranges the death of Socrates as a frieze of gestures: the cup, the pointing hand, the disciples who turn away. The light is clear and the room is severe.",
+    "insights": [
+      "Socrates' raised hand is the top of a triangle of arms and faces.",
+      "An older disciple sits at the foot of the bed, turned inward.",
+      "The wall and the bed are almost bare, so the gestures read clearly."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/436105",
+    "licence": "CC0",
+    "creditLine": "Jacques Louis David. The Death of Socrates, 1787. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "artic-66303",
+    "title": "The Hand of Man",
+    "artist": "Alfred Stieglitz",
+    "date": "1902, printed 1920/39",
+    "style": "Pictorialism",
+    "category": "Photography",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Alfred_Stieglitz_-_The_Hand_of_Man_-_Google_Art_Project.jpg/960px-Alfred_Stieglitz_-_The_Hand_of_Man_-_Google_Art_Project.jpg",
+    "colour": "#857e6f",
+    "description": "Stieglitz photographs a locomotive in smoke and steam, the machine almost absorbed by the cloud it makes.",
+    "insights": [
+      "The engine is dark and low. The smoke is the larger shape.",
+      "Tracks lead in from the foreground and stop at the engine.",
+      "Iron and vapour are printed in the same soft silver tones."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/66303",
+    "licence": "CC0",
+    "creditLine": "Alfred Stieglitz. The Hand of Man, 1902, printed 1920/39. The Art Institute of Chicago."
+  },
+  {
+    "id": "met-438754",
+    "title": "Madonna and Child",
+    "artist": "Duccio di Buoninsegna",
+    "date": "ca. 1290-1300",
+    "style": "Gothic",
+    "category": "Painting",
+    "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DP142735.jpg",
+    "colour": "#f1eae4",
+    "description": "Duccio paints the Madonna and Child on a gold ground. The figures are still close to an icon, and the child is already reaching.",
+    "insights": [
+      "Gold replaces a landscape. There is no room behind the figures.",
+      "The child's hand on the veil is the most particular gesture.",
+      "The throne and the halos are drawn with the same fine line as the faces."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/438754",
+    "licence": "CC0",
+    "creditLine": "Duccio di Buoninsegna. Madonna and Child, ca. 1290-1300. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "artic-14572",
+    "title": "The Millinery Shop",
+    "artist": "Hilaire Germain Edgar Degas",
+    "date": "1879-86",
+    "style": "Impressionism",
+    "category": "Painting",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Hilaire_Germain_Edgar_Degas_-_The_Millinery_Shop_-_1933.428_-_Art_Institute_of_Chicago.jpg/960px-Hilaire_Germain_Edgar_Degas_-_The_Millinery_Shop_-_1933.428_-_Art_Institute_of_Chicago.jpg",
+    "colour": "#b38942",
+    "description": "Degas sets a hat maker at a table of finished hats. The orange and green of the hats carry the colour, while she is absorbed in the work in her hands.",
+    "insights": [
+      "The table of hats fills the foreground and crops the room.",
+      "Orange hats against a muted dress bring the colour close.",
+      "Her downward look keeps the picture on the work, not on a pose."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/14572",
+    "licence": "CC0",
+    "creditLine": "Hilaire Germain Edgar Degas. The Millinery Shop, 1879-86. The Art Institute of Chicago."
+  },
+  {
+    "id": "met-436446",
+    "title": "Two Tahitian Women",
+    "artist": "Paul Gauguin",
+    "date": "1899",
+    "style": "Post-Impressionism",
+    "category": "Painting",
+    "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1342.jpg",
+    "colour": "#f1e9e4",
+    "description": "Gauguin paints two women in Tahiti, standing close, flowers in their hair. The colour is flat and the outlines are firm.",
+    "insights": [
+      "The two figures overlap into one shape.",
+      "Fruit and flowers repeat the pinks and greens of the cloth.",
+      "Shadows are simplified, so the light feels even and hot."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/436446",
+    "licence": "CC0",
+    "creditLine": "Paul Gauguin. Two Tahitian Women, 1899. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "met-340850",
+    "title": "The Rest on the Flight into Egypt",
+    "artist": "William Blake",
+    "date": "1806",
+    "style": "Romanticism",
+    "category": "Illustration",
+    "image": "https://images.metmuseum.org/CRDImages/dp/web-large/DP805378.jpg",
+    "colour": "#f1eae4",
+    "description": "Blake shows the Holy Family resting on the flight into Egypt. The figures are linear and the landscape is spare, closer to a vision than to a mapped place.",
+    "insights": [
+      "Ink outlines hold the watercolor inside clear shapes.",
+      "The family forms a compact group under a simple sky.",
+      "The gestures are large and easy to read at the size of the sheet."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/340850",
+    "licence": "CC0",
+    "creditLine": "William Blake. The Rest on the Flight into Egypt (The Repose of the Holy Family in Egypt), 1806. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "artic-4749",
+    "title": "Mrs. George Swinton (Elizabeth Ebsworth)",
+    "artist": "John Singer Sargent",
+    "date": "1897",
+    "style": "Impressionism",
+    "category": "Painting",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Sargent_-_Mrs._George_Swinton_%28Elizabeth_Ebsworth%29%2C_1897%2C_1922.4450.jpg/960px-Sargent_-_Mrs._George_Swinton_%28Elizabeth_Ebsworth%29%2C_1897%2C_1922.4450.jpg",
+    "colour": "#8d8168",
+    "description": "Sargent paints Elizabeth Ebsworth seated, the satin of the dress taking as much attention as the face. A few broad lights describe the cloth.",
+    "insights": [
+      "The pale dress spreads across the lower half of the portrait.",
+      "The face is more finished than the background, which stays loosely brushed.",
+      "One arm and the fan give the seated pose a diagonal."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/4749",
+    "licence": "CC0",
+    "creditLine": "John Singer Sargent. Mrs. George Swinton (Elizabeth Ebsworth), 1897. The Art Institute of Chicago."
+  },
+  {
+    "id": "met-10481",
+    "title": "Heart of the Andes",
+    "artist": "Frederic Edwin Church",
+    "date": "1859",
+    "style": "Hudson River School",
+    "category": "Painting",
+    "image": "https://images.metmuseum.org/CRDImages/ad/web-large/DT78.jpg",
+    "colour": "#f1eae4",
+    "description": "Church builds an Andean valley in sharp detail, from foreground plants to a far snow peak. The picture asks for a slow walk from the near leaves to the mountain.",
+    "insights": [
+      "The foreground is botanical: leaves, water and a small cross.",
+      "A bright waterfall pulls the eye into the middle distance.",
+      "The snow peak is held in reserve at the top, smaller than the sky around it."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/10481",
+    "licence": "CC0",
+    "creditLine": "Frederic Edwin Church. Heart of the Andes, 1859. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "artic-17229",
+    "title": "The Scream",
+    "artist": "Edvard Munch",
+    "date": "1895",
+    "style": "Expressionism",
+    "category": "Illustration",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Skriget_litografi.jpg/960px-Skriget_litografi.jpg",
+    "colour": "#f1eae4",
+    "description": "Munch sets a figure on a bridge, hands to the face, while the sky and the water move in the same long curves. The print is black ink on cream card.",
+    "insights": [
+      "The face is reduced to eyes and an open mouth.",
+      "The railing of the bridge is a straight line through the curves.",
+      "Two smaller figures further back leave the foreground figure alone."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/17229",
+    "licence": "CC0",
+    "creditLine": "Edvard Munch. The Scream, 1895. The Art Institute of Chicago."
+  },
+  {
+    "id": "met-436839",
+    "title": "The Penitent Magdalen",
+    "artist": "Georges de La Tour",
+    "date": "ca. 1640",
+    "style": "Baroque",
+    "category": "Painting",
+    "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-27910-001.jpg",
+    "colour": "#f1ede4",
+    "description": "La Tour seats Mary Magdalene in a dark room with a candle, a mirror and a skull. The flame picks out her sleeve and her face and leaves the rest to be found slowly.",
+    "insights": [
+      "Start at the candle, then the lit sleeve, then the face.",
+      "The skull in her lap is easy to miss until your eyes adjust.",
+      "Broad areas of darkness make the few lit edges carry the picture."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/436839",
+    "licence": "CC0",
+    "creditLine": "Georges de La Tour. The Penitent Magdalen, ca. 1640. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "met-36621",
+    "title": "Two Young Women Wrapped in Yukata After a Bath",
+    "artist": "Kitagawa Utamaro",
+    "date": "ca. 1796",
+    "style": "Ukiyo-e",
+    "category": "Illustration",
+    "image": "https://images.metmuseum.org/CRDImages/as/web-large/DP135638.jpg",
+    "colour": "#f1ebe4",
+    "description": "Utamaro prints two women in yukata, close together, after a bath. Pattern in the cloth is what distinguishes the two figures.",
+    "insights": [
+      "The robes make large patterned shapes that fill the sheet.",
+      "Hair and combs are drawn more sharply than the faces.",
+      "The figures overlap, so the print reads as one group."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/36621",
+    "licence": "CC0",
+    "creditLine": "Kitagawa Utamaro. Two Young Women Wrapped in Yukata After a Bath, ca. 1796. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "met-11417",
+    "title": "Washington Crossing the Delaware",
+    "artist": "Emanuel Leutze",
+    "date": "1851",
+    "style": "Romanticism",
+    "category": "Painting",
+    "image": "https://images.metmuseum.org/CRDImages/ad/web-large/DP215410.jpg",
+    "colour": "#f1eae4",
+    "description": "Leutze paints Washington's crossing as a boat jammed with figures, the flag cutting across a winter sky. Ice, oars and bodies make a dense wedge.",
+    "insights": [
+      "The flag is the highest bright shape, set against dark water.",
+      "Washington's stance is the vertical in a boat full of diagonals.",
+      "Chunks of ice repeat across the foreground and slow the boat."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/11417",
+    "licence": "CC0",
+    "creditLine": "Emanuel Leutze. Washington Crossing the Delaware, 1851. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "met-436572",
+    "title": "Christ Healing the Blind",
+    "artist": "El Greco (Domenikos Theotokopoulos)",
+    "date": "ca. 1570",
+    "style": "Mannerism",
+    "category": "Painting",
+    "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-26505-001.jpg",
+    "colour": "#f1e9e4",
+    "description": "El Greco stacks a crowd around Christ as he heals a blind man. The bodies are elongated, and a street opens behind them.",
+    "insights": [
+      "Christ and the blind man are the still pair inside a restless group.",
+      "The pale sky and the long figures share the same stretched proportions.",
+      "The view down the street puts the miracle in a real city."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/436572",
+    "licence": "CC0",
+    "creditLine": "El Greco (Domenikos Theotokopoulos). Christ Healing the Blind, ca. 1570. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "artic-97439",
+    "title": "The Seasons",
+    "artist": "Alphonse Marie Mucha",
+    "date": "1897",
+    "style": "Art Nouveau",
+    "category": "Graphic",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Four_Seasons_by_Alfons_Mucha%2C_circa_1897.jpg/960px-Four_Seasons_by_Alfons_Mucha%2C_circa_1897.jpg",
+    "colour": "#cdad79",
+    "description": "Mucha personifies the seasons as standing figures in a narrow decorative panel. Flowers and drapery repeat from one figure to the next.",
+    "insights": [
+      "Each figure is a tall silhouette, made to be seen as part of a set.",
+      "Botanical detail is pressed into the same flat shapes as the dresses.",
+      "The palette stays soft, so the panels can hang together."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/97439",
+    "licence": "CC0",
+    "creditLine": "Alphonse Marie Mucha. The Seasons, 1897. The Art Institute of Chicago."
+  },
+  {
+    "id": "met-291763",
+    "title": "Seated Young Man",
+    "artist": "Unknown",
+    "date": "1840s",
+    "style": "Daguerreotype",
+    "category": "Photography",
+    "image": "https://images.metmuseum.org/CRDImages/ph/web-large/DP700003.jpg",
+    "colour": "#f1eae4",
+    "description": "An unknown photographer made this daguerreotype of a young man seated beside a table. It is a small, direct studio portrait from the 1840s.",
+    "insights": [
+      "The sitter is posed in a three-quarter view, the usual studio angle of the decade.",
+      "A portrait case on the table puts a second photograph inside this one.",
+      "Light falls evenly on the face and the shirt front."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/291763",
+    "licence": "CC0",
+    "creditLine": "Unknown. [Seated Young Man Resting Arm on Table Beside Daguerreotype Case], 1840s. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "met-436282",
+    "title": "The Crucifixion; The Last Judgment",
+    "artist": "Jan van Eyck",
+    "date": "ca. 1436-38",
+    "style": "Northern Renaissance",
+    "category": "Painting",
+    "image": "https://images.metmuseum.org/CRDImages/ep/web-large/LC-33_92ab-Primary_Temp.jpg",
+    "colour": "#f1ede4",
+    "description": "Van Eyck paints the Crucifixion and the Last Judgment as a pair. Tiny figures fill both panels, and the detail stays legible from the crowd at the cross to the risen dead.",
+    "insights": [
+      "Read the left panel from the cross down into the crowd.",
+      "The right panel stacks heaven, the judge and the dead below.",
+      "Oil paint is what lets the smallest faces stay sharp."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/436282",
+    "licence": "CC0",
+    "creditLine": "Jan van Eyck. The Crucifixion; The Last Judgment, ca. 1436-38. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "artic-16776",
+    "title": "After the Hurricane, Bahamas",
+    "artist": "Winslow Homer",
+    "date": "1899",
+    "style": "Realism",
+    "category": "Illustration",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Winslow_Homer_-_After_the_Hurricane%2C_Bahamas_-_Google_Art_Project.jpg/960px-Winslow_Homer_-_After_the_Hurricane%2C_Bahamas_-_Google_Art_Project.jpg",
+    "colour": "#42b389",
+    "description": "Homer paints the Bahamas after a storm in watercolor. Broken trees and a figure on the shore sit against a sea that has not settled.",
+    "insights": [
+      "White paper shows through the washes and keeps the light high.",
+      "Water, wreckage and sky overlap, so the horizon stays unstable.",
+      "The small figure gives the broken trees their scale."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/16776",
+    "licence": "CC0",
+    "creditLine": "Winslow Homer. After the Hurricane, Bahamas, 1899. The Art Institute of Chicago."
+  },
+  {
+    "id": "met-436541",
+    "title": "Sebastián Martínez y Pérez",
+    "artist": "Goya (Francisco de Goya y Lucientes)",
+    "date": "1792",
+    "style": "Romanticism",
+    "category": "Painting",
+    "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-28009-001.jpg",
+    "colour": "#f1eae4",
+    "description": "Goya paints Sebastián Martínez y Pérez seated, in a grey-green coat, with the directness he used for people he knew. The ground is plain and the face does the work.",
+    "insights": [
+      "The coat is a broad area of cool colour around a warmer face.",
+      "The chair and the plain ground leave nowhere else to look.",
+      "Small lights in the linen and the hair keep the sitter specific."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/436541",
+    "licence": "CC0",
+    "creditLine": "Goya (Francisco de Goya y Lucientes). Sebastián Martínez y Pérez (1747-1800), 1792. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "met-437425",
+    "title": "Margot Berard",
+    "artist": "Auguste Renoir",
+    "date": "1879",
+    "style": "Impressionism",
+    "category": "Painting",
+    "image": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1489.jpg",
+    "colour": "#f1ebe4",
+    "description": "Renoir paints the child Margot Berard in a blue dress, the room brushed loosely around her. She looks as if she has just stopped moving.",
+    "insights": [
+      "Blue in the dress is the strongest colour. The room stays pale.",
+      "The edges of the hair and the dress are soft, not drawn shut.",
+      "Her face is clearer than anything behind her."
+    ],
+    "source": "met",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/437425",
+    "licence": "CC0",
+    "creditLine": "Auguste Renoir. Marguerite-Thérèse (Margot) Berard (1874-1956), 1879. The Metropolitan Museum of Art."
+  },
+  {
+    "id": "artic-11344",
+    "title": "Sadie Pfeifer, a Cotton Mill Spinner, Lancaster, South Carolina",
+    "artist": "Lewis Wickes Hine",
+    "date": "1908",
+    "style": "Documentary photography",
+    "category": "Photography",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Sadie_Pfeifer%2C_48_inches_high%2C_has_worked_half_a_year._One_of_the_many_small_children_at_work_in_Lancaster_Cotton_Mills._Nov._30%2C_1908._LOC_cph.3a13674.jpg/960px-Sadie_Pfeifer%2C_48_inches_high%2C_has_worked_half_a_year._One_of_the_many_small_children_at_work_in_Lancaster_Cotton_Mills._Nov._30%2C_1908._LOC_cph.3a13674.jpg",
+    "colour": "#f1eae4",
+    "description": "Hine photographs Sadie Pfeifer, a child spinner in a South Carolina cotton mill, standing among the machines. The picture records her scale against the frames.",
+    "insights": [
+      "The machines dwarf the figure and repeat in rows behind her.",
+      "She faces the camera, so the portrait and the workplace are the same picture.",
+      "Nothing is softened. The print stays a record of the room."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/11344",
+    "licence": "CC0",
+    "creditLine": "Lewis Wickes Hine. Sadie Pfeifer, a Cotton Mill Spinner, Lancaster, South Carolina, 1908. The Art Institute of Chicago."
+  },
+  {
+    "id": "artic-13506",
+    "title": "Woman Bathing",
+    "artist": "Mary Cassatt",
+    "date": "1890-91",
+    "style": "Impressionism",
+    "category": "Illustration",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Mary_Cassatt%2C_Woman_Bathing%2C_1890-1891%2C_NGA_33349.jpg/960px-Mary_Cassatt%2C_Woman_Bathing%2C_1890-1891%2C_NGA_33349.jpg",
+    "colour": "#cab086",
+    "description": "Cassatt shows a woman washing, seen from close and slightly above. The lines stay spare, and the patterned cloth does as much as the outline of the body.",
+    "insights": [
+      "The basin and the bent back make one continuous curve.",
+      "Patterned cloth frames the figure without filling the sheet.",
+      "The drypoint lines stay visible, so the drawing never fully closes."
+    ],
+    "source": "artic",
+    "sourceUrl": "https://www.artic.edu/artworks/13506",
+    "licence": "CC0",
+    "creditLine": "Mary Cassatt. Woman Bathing, 1890-91. The Art Institute of Chicago."
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "buildCommand": "node scripts/bundle-remote.mjs",
+  "rewrites": [
+    { "source": "/mcp", "destination": "/api/mcp" }
+  ],
+  "functions": {
+    "api/mcp.js": {
+      "maxDuration": 15
+    }
+  }
+}

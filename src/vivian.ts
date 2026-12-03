@@ -49,6 +49,10 @@ type Calculator = (input: {
 let academy: AcademyIndex | undefined;
 let studio: StudioIndex | undefined;
 let calculate: Calculator | undefined;
+
+export function useCalculator(fn: Calculator) {
+  calculate = fn;
+}
 let embedQuery: ((input: string[], signal: AbortSignal) => Promise<number[][]>) | undefined;
 let settings: ((collection: "academy" | "studio", options: { limit?: number }) => { limit: number; minimumSimilarity: number }) | undefined;
 

@@ -1,86 +1,230 @@
-// Deterministic print rules. No AI here: these are the checks that rules can answer reliably.
-import sharp, { type Metadata } from "sharp";
+// Studio preflight. Inspection reads metadata from the local file and does not decode pixels.
+import { open, stat } from "node:fs/promises";
+import { resolve } from "node:path";
+import { loadStudio } from "./engines.js";
 
-export const PAPER_MM = { A4: [210, 297], A3: [297, 420], A2: [420, 594], A1: [594, 841], A0: [841, 1189] } as const;
-export type Paper = keyof typeof PAPER_MM;
-export const IDEAL_PPI = 300;
-export const MIN_PPI = 200;
+type Mode = "exact" | "fit" | "fill";
+type Orientation = "portrait" | "landscape";
 
-const MM_PER_INCH = 25.4;
+type Dimensions = { width: number; height: number };
 
-// Effective PPI when the image is fitted inside the paper (no cropping), in its best orientation.
-export function effectivePpi(widthPx: number, heightPx: number, paper: Paper): number {
-  const [s, l] = PAPER_MM[paper];
-  const imgLong = Math.max(widthPx, heightPx), imgShort = Math.min(widthPx, heightPx);
-  const ppiLong = imgLong / (l / MM_PER_INCH), ppiShort = imgShort / (s / MM_PER_INCH);
-  return Math.round(Math.min(ppiLong, ppiShort)); // limiting side when fitted
-}
+type Finding = { id: string; label: string; value: string; state: "pass" | "warn" | "fail" | "unknown" };
 
-// How much of the paper area the image leaves empty (or would need cropping) when fitted.
-export function aspectMismatchPct(widthPx: number, heightPx: number, paper: Paper): number {
-  const [s, l] = PAPER_MM[paper];
-  const img = Math.max(widthPx, heightPx) / Math.min(widthPx, heightPx);
-  const pap = l / s;
-  return Math.round((1 - Math.min(img, pap) / Math.max(img, pap)) * 100);
-}
+type FileMetadata = {
+  format: string;
+  width: number;
+  height: number;
+  colourMode: string | null;
+  bitsPerSample: number[] | null;
+  sampleFormats: number[] | null;
+  extraSamples: number[] | null;
+  compression: { label: string; kind: string } | null;
+  embeddedPpi: { x: number | null; y: number | null; unit: string };
+  icc: { status: string; family: string | null; acceptable: boolean; message: string | null } | null;
+  layers: string;
+  paths: string;
+  masks: string;
+  pages: number | null;
+  imageData: string;
+  diagnostics: { code: string; severity: string; message: string }[];
+};
 
-export function printSizes(widthPx: number, heightPx: number) {
-  return (Object.keys(PAPER_MM) as Paper[]).map((paper) => {
-    const ppi = effectivePpi(widthPx, heightPx, paper);
-    const grade = ppi >= IDEAL_PPI ? "excellent" : ppi >= MIN_PPI ? "acceptable" : "too low";
-    return { paper, mm: PAPER_MM[paper].join(" x "), effectivePpi: ppi, grade, aspectMismatchPct: aspectMismatchPct(widthPx, heightPx, paper) };
+type Assessment = {
+  mode: Mode;
+  targetPpi: number;
+  targetMm: Dimensions;
+  effectivePpi: number | null;
+  aspectRatioMatches: boolean;
+  marginMm: { horizontal: number; vertical: number } | null;
+  cropMm: { horizontal: number; vertical: number } | null;
+  meetsResolution: boolean;
+  compatible: boolean;
+};
+
+type Requirements = {
+  version: string;
+  targetPpi: number;
+  format: string;
+  colourMode: string;
+  bitsPerSample: number;
+  finalApproval: string;
+};
+
+type Size = { id: string; mm: readonly [number, number] };
+
+type Studio = {
+  inspectFile: (source: { size: number; slice: (start: number, end: number) => { arrayBuffer: () => Promise<ArrayBuffer> } }) => Promise<FileMetadata>;
+  evaluateMetadata: (metadata: FileMetadata) => Finding[];
+  assessPrint: (pixels: Dimensions, targetMm: Dimensions, options?: { mode?: Mode }) => Assessment;
+  findCompatiblePrintSizes: (pixels: Dimensions, options?: { mode?: Mode; orientation?: Orientation | "auto" }) => Array<Assessment & { id: string; orientation: Orientation }>;
+  requirements: Requirements;
+  MetadataError: new (...args: never[]) => Error;
+  sizes: Size[];
+};
+
+let studio: Studio | undefined;
+
+export async function loadPrint() {
+  const inspect = await loadStudio<{ inspectFile: Studio["inspectFile"] }>("src/lib/preflight/inspect.ts");
+  const checks = await loadStudio<{ evaluateMetadata: Studio["evaluateMetadata"] }>("src/lib/preflight/checks.ts");
+  const geometry = await loadStudio<{
+    assessPrint: Studio["assessPrint"];
+    findCompatiblePrintSizes: Studio["findCompatiblePrintSizes"];
+  }>("src/lib/preflight/geometry.ts");
+  const requirements = await loadStudio<{ PRINT_REQUIREMENTS: Requirements }>("src/lib/preflight/requirements.ts");
+  const types = await loadStudio<{ MetadataError: Studio["MetadataError"] }>("src/lib/preflight/types.ts");
+  const pricing = await loadStudio<{ pricing: { sizes: { id: string; mm: readonly number[] }[] } }>("src/lib/pricing.ts");
+  const sizes = pricing.pricing.sizes.map((size) => {
+    const [short, long] = size.mm;
+    if (short == null || long == null) throw new Error(`Studio size ${size.id} has no dimensions.`);
+    return { id: size.id, mm: [short, long] as const };
   });
+  if (sizes.length === 0) throw new Error("The studio size list is empty.");
+  studio = {
+    inspectFile: inspect.inspectFile,
+    evaluateMetadata: checks.evaluateMetadata,
+    assessPrint: geometry.assessPrint,
+    findCompatiblePrintSizes: geometry.findCompatiblePrintSizes,
+    requirements: requirements.PRINT_REQUIREMENTS,
+    MetadataError: types.MetadataError,
+    sizes,
+  };
 }
 
-type Status = "pass" | "warn" | "fail";
-interface Check { check: string; status: Status; detail: string }
+function api() {
+  if (!studio) throw new Error("The studio preflight engine is not loaded.");
+  return studio;
+}
 
-export async function preflight(input: Buffer, paper?: Paper) {
-  const checks: Check[] = [];
-  let meta: Metadata;
+export function paperIds(): [string, ...string[]] {
+  const ids = api().sizes.map((size) => size.id);
+  return ids as [string, ...string[]];
+}
+
+export function printRequirements() {
+  return {
+    engine: "gicleeclub preflight",
+    requirements: api().requirements,
+    pricesIncluded: false,
+  };
+}
+
+function orientationsFor(orientation: Orientation | "auto"): Orientation[] {
+  return orientation === "auto" ? ["portrait", "landscape"] : [orientation];
+}
+
+function sizeAssessments(pixels: Dimensions, mode: Mode, orientation: Orientation | "auto") {
+  const engine = api();
+  return engine.sizes.flatMap((size) => orientationsFor(orientation).map((facing) => {
+    const [short, long] = size.mm;
+    const target = facing === "portrait" ? { width: short, height: long } : { width: long, height: short };
+    const assessment = engine.assessPrint(pixels, target, { mode });
+    return { id: size.id, orientation: facing, ...assessment };
+  }));
+}
+
+export function printSizes(widthPx: number, heightPx: number, mode: Mode, orientation: Orientation | "auto") {
+  const pixels = { width: widthPx, height: heightPx };
+  const engine = api();
+  return {
+    engine: "gicleeclub preflight geometry",
+    pixels,
+    mode,
+    orientation,
+    targetPpi: engine.requirements.targetPpi,
+    sizes: sizeAssessments(pixels, mode, orientation),
+    compatible: engine.findCompatiblePrintSizes(pixels, { mode, orientation }),
+    requiresHumanReview: true,
+    review: engine.requirements.finalApproval,
+    pricesIncluded: false,
+    note: "Geometry and pixel count only. The gallery catalogue does not store master-file pixel sizes.",
+  };
+}
+
+function fileSource(path: string, size: number) {
+  return {
+    size,
+    slice(start: number, end: number) {
+      return {
+        async arrayBuffer() {
+          const handle = await open(path, "r");
+          try {
+            const length = end - start;
+            const bytes = new Uint8Array(length);
+            const { bytesRead } = await handle.read(bytes, 0, length, start);
+            if (bytesRead !== length) throw new Error("The file ended before the requested bytes were read.");
+            return bytes.buffer;
+          } finally {
+            await handle.close();
+          }
+        },
+      };
+    },
+  };
+}
+
+function statusOf(findings: Finding[]) {
+  const rows = findings.filter((finding) => finding.id !== "human-review");
+  if (rows.some((finding) => finding.state === "fail")) return "fail";
+  if (rows.some((finding) => finding.state === "warn" || finding.state === "unknown")) return "warn";
+  return "pass";
+}
+
+function metadataSummary(metadata: FileMetadata) {
+  return {
+    format: metadata.format,
+    width: metadata.width,
+    height: metadata.height,
+    colourMode: metadata.colourMode,
+    bitsPerSample: metadata.bitsPerSample,
+    sampleFormats: metadata.sampleFormats,
+    extraSamples: metadata.extraSamples,
+    compression: metadata.compression ? { label: metadata.compression.label, kind: metadata.compression.kind } : null,
+    embeddedPpi: metadata.embeddedPpi,
+    icc: metadata.icc ? { status: metadata.icc.status, family: metadata.icc.family, acceptable: metadata.icc.acceptable, message: metadata.icc.message } : null,
+    layers: metadata.layers,
+    paths: metadata.paths,
+    masks: metadata.masks,
+    pages: metadata.pages,
+    imageData: metadata.imageData,
+    diagnostics: metadata.diagnostics,
+  };
+}
+
+export async function checkPrintFile(path: string, paper: string | undefined, mode: Mode) {
+  const engine = api();
+  const file = resolve(path);
+  let info;
   try {
-    meta = await sharp(input).metadata();
+    info = await stat(file);
   } catch {
-    return { status: "fail" as Status, checks: [{ check: "readable", status: "fail" as Status, detail: "File could not be read as an image." }] };
+    throw new Error(`No file at ${path}.`);
   }
-  const { format, width = 0, height = 0, space, depth, hasAlpha, icc, density } = meta;
+  if (!info.isFile()) throw new Error("That path is not a file.");
 
-  checks.push(["jpeg", "tiff", "png"].includes(format ?? "")
-    ? { check: "format", status: "pass", detail: `${format?.toUpperCase()} is accepted for printing.` }
-    : { check: "format", status: "fail", detail: `${format ?? "unknown"} is not an accepted print format (use TIFF, JPEG or PNG).` });
-
-  checks.push({ check: "dimensions", status: width && height ? "pass" : "fail", detail: `${width} x ${height} px.` });
-
-  if (paper) {
-    const ppi = effectivePpi(width, height, paper);
-    checks.push({
-      check: "resolution", status: ppi >= IDEAL_PPI ? "pass" : ppi >= MIN_PPI ? "warn" : "fail",
-      detail: `About ${ppi} PPI at ${paper} (ideal ${IDEAL_PPI}, minimum ${MIN_PPI}).`,
-    });
-    const mis = aspectMismatchPct(width, height, paper);
-    checks.push({ check: "aspect_ratio", status: mis <= 5 ? "pass" : "warn", detail: mis <= 5 ? `Close to ${paper} proportions.` : `${mis}% mismatch with ${paper}: expect borders or cropping.` });
+  let metadata: FileMetadata;
+  try {
+    metadata = await engine.inspectFile(fileSource(file, info.size));
+  } catch (error) {
+    if (error instanceof engine.MetadataError) throw error;
+    throw new Error("The studio inspector could not read this file.");
   }
 
-  checks.push(icc
-    ? { check: "icc_profile", status: "pass", detail: "Embedded ICC profile found." }
-    : { check: "icc_profile", status: "warn", detail: "No embedded ICC profile: colours will be assumed sRGB." });
+  const findings = engine.evaluateMetadata(metadata);
+  const pixels = { width: metadata.width, height: metadata.height };
+  const selected = paper ? engine.sizes.find((size) => size.id === paper) : undefined;
+  if (paper && !selected) throw new Error(`Unknown paper size ${paper}.`);
 
-  checks.push(space === "cmyk"
-    ? { check: "colour_space", status: "warn", detail: "CMYK file: giclée printing expects RGB, colours may shift on conversion." }
-    : { check: "colour_space", status: "pass", detail: `Colour space ${space}.` });
-
-  checks.push({ check: "bit_depth", status: "pass", detail: depth === "ushort" ? "16-bit per channel." : "8-bit per channel." });
-  if (hasAlpha) checks.push({ check: "transparency", status: "warn", detail: "Has transparency: transparent areas will print as paper white." });
-
-  // Empty or near-blank file: almost no variation in any channel.
-  const stats = await sharp(input).stats();
-  const maxStdev = Math.max(...stats.channels.slice(0, 3).map((c) => c.stdev));
-  checks.push(maxStdev < 2
-    ? { check: "content", status: "fail", detail: "Image looks blank or a single flat colour." }
-    : { check: "content", status: "pass", detail: "Image has visible content." });
-
-  if (density) checks.push({ check: "metadata_dpi", status: "pass", detail: `File metadata says ${density} DPI (informational: print size decides real PPI).` });
-
-  const status: Status = checks.some((c) => c.status === "fail") ? "fail" : checks.some((c) => c.status === "warn") ? "warn" : "pass";
-  return { status, checks, needsHumanReview: status !== "pass" };
+  return {
+    engine: "gicleeclub preflight",
+    file: { path: file, bytes: info.size },
+    pixelsDecoded: false,
+    metadata: metadataSummary(metadata),
+    findings,
+    status: statusOf(findings),
+    requiresHumanReview: true,
+    review: engine.requirements.finalApproval,
+    requirements: engine.requirements,
+    print: selected ? { paper, mode, orientations: sizeAssessments(pixels, mode, "auto").filter((size) => size.id === paper) } : null,
+  };
 }

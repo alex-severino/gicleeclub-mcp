@@ -1,27 +1,26 @@
 {
   "name": "giclee-club-mcp",
-  "version": "0.1.0",
-  "description": "MCP server for Gicl\u00e9e Club: search open-access artworks and preflight print files",
+  "version": "0.2.0",
+  "description": "MCP server that exposes Vivian's retrieval and the Giclée Club studio preflight engine",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
-    "start": "node dist/index.js",
-    "dev": "tsx src/index.ts",
-    "test": "tsx test/smoke.ts"
+    "start": "node bin/run.js",
+    "dev": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/index.ts",
+    "test": "tsc && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON test/smoke.ts",
+    "hello": "tsc && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON test/hello.ts"
   },
   "license": "ISC",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
   "type": "module",
   "bin": {
-    "giclee-club-mcp": "dist/index.js"
+    "giclee-club-mcp": "bin/run.js"
   }
 }
